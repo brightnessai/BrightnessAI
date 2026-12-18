@@ -5,6 +5,8 @@ import config from '../../config/config';
 import metadata from '../../data/company_metadata.json';
 import styles from './Footer.module.css';
 
+const BASE = import.meta.env.BASE_URL;
+
 function Modal({ title, content, onClose }) {
   return (
     <div className={styles.modalOverlay} onClick={onClose}>
@@ -57,17 +59,18 @@ export default function Footer() {
           <div className={styles.col}>
             <div className={styles.colTitle}>Services</div>
             {metadata.services.map(s => (
-              <a key={s.id} href="#services" className={styles.footLink}>{s.title}</a>
+              <a key={s.id} href={`${BASE}#services`} className={styles.footLink}>{s.title}</a>
             ))}
           </div>
 
           {/* Packages */}
           <div className={styles.col}>
             <div className={styles.colTitle}>Packages</div>
-            <a href="#packages" className={styles.footLink}>Social Media Plans</a>
-            <a href="#packages" className={styles.footLink}>Ecommerce Plans</a>
-            <a href="#portfolio" className={styles.footLink}>Our Portfolio</a>
-            <a href="#testimonials" className={styles.footLink}>Client Reviews</a>
+            <a href={`${BASE}#packages`} className={styles.footLink}>Social Media Plans</a>
+            <a href={`${BASE}#packages`} className={styles.footLink}>Ecommerce Plans</a>
+            <a href={`${BASE}#portfolio`} className={styles.footLink}>Our Portfolio</a>
+            <a href={`${BASE}#testimonials`} className={styles.footLink}>Client Reviews</a>
+            <a href={`${BASE}aicourse/`} className={styles.footLink}>AI Creator Course</a>
           </div>
 
           {/* Contact */}
